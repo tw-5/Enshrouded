@@ -1,0 +1,72 @@
+services:
+  enshrouded-server:
+    build: .
+    container_name: enshrouded-server
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "15636:15636/udp"
+      - "15636:15636/tcp"
+      - "15637:15637/udp"
+      - "15637:15637/tcp"
+    restart: unless-stopped
+    volumes:
+      - ./savegame:/home/steam/enshrouded/savegame
+    environment:
+      GAME_NAME: "Enshrouded_Server_<SomeUniqueIndicator>"
+      GAME_PORT: 15636
+      QUERY_PORT: 15637
+      SLOT_COUNT: 16
+      VOICE_CHAT_MODE: "Proximity"
+      ENABLE_VOICE_CHAT: "false"
+      ENABLE_TEXT_CHAT: "false"
+      GAME_SETTINGS_PRESET: "Custom"
+      PLAYER_HEALTH_FACTOR: 1
+      PLAYER_MANA_FACTOR: 1
+      PLAYER_STAMINA_FACTOR: 1
+      PLAYER_BODY_HEAT_FACTOR: 1
+      ENABLE_DURABILITY: "false"
+      ENABLE_STARVING_DEBUFF: "false"
+      FOOD_BUFF_DURATION_FACTOR: 2
+      FROM_HUNGER_TO_STARVING: 1200000000000
+      SHROUD_TIME_FACTOR: 1
+      TOMBSTONE_MODE: "NoTombstone"
+      ENABLE_GLIDER_TURBULENCES: "true"
+      WEATHER_FREQUENCY: "Often"
+      MINING_DAMAGE_FACTOR: 1
+      PLANT_GROWTH_SPEED_FACTOR: 1
+      RESOURCE_DROP_STACK_AMOUNT_FACTOR: 1
+      FACTORY_PRODUCTION_SPEED_FACTOR: 1
+      PERK_UPGRADE_RECYCLING_FACTOR: 1
+      PERK_COST_FACTOR: 1
+      EXPERIENCE_COMBAT_FACTOR: 1
+      EXPERIENCE_MINING_FACTOR: 1
+      EXPERIENCE_EXPLORATION_QUESTS_FACTOR: 1
+      RANDOM_SPAWNER_AMOUNT: "Normal"
+      AGGRO_POOL_AMOUNT: "Normal"
+      ENEMY_DAMAGE_FACTOR: 1
+      ENEMY_HEALTH_FACTOR: 2
+      ENEMY_STAMINA_FACTOR: 1
+      ENEMY_PERCEPTION_RANGE_FACTOR: 1
+      BOSS_DAMAGE_FACTOR: 1
+      BOSS_HEALTH_FACTOR: 1
+      THREAT_BONUS: 1
+      PACIFY_ALL_ENEMIES: "false"
+      TAMING_STARTLE_REPERCUSSION: "KeepProgress"
+      DAY_TIME_DURATION: 3600000000000
+      NIGHT_TIME_DURATION: 600000000000
+      ADMIN_PASSWORD: "SomeSuperSecretPassword"
+      ADMIN_RESERVED_SLOTS: 0
+      FRIEND_PASSWORD: "SomeFriendSecretPassword"
+      FRIEND_RESERVED_SLOTS: 0
+      GUEST_PASSWORD: "SomeGuessSecretPassword"
+      GUEST_RESERVED_SLOTS: 0
+      # Skip update flag (set it to "true" to skip the update)
+      # you can also run this command:  SKIP_UPDATE=true docker-compose up -d
+      SKIP_UPDATE: "true"
+
+volumes:
+  savegame:
